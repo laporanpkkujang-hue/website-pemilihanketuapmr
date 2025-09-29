@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pilih Pemimpin Kita - Pemilihan Suara Anggota PMR</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            /* 🎨 GANTI BACKGROUND UTAMA DI SINI - Hapus gradient dan ganti dengan background-image jika mau */
+            background: linear-(135deg, #e11d48 0%, #be123c 100%);
+            /* Contoh untuk background gambar: */
+            /* background-image: url('path/ke/background-pattern.jpg'); */
+            /* background-size: cover; */
+            /* background-attachment: fixed; */
+            min-height: 100vh;
+            color: #333;
+            position: relative;
+            
+        }
+
+        /* Background Logo PMR */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 300px;
+            height: 300px;
+            /* 🖼️ GANTI BACKGROUND LOGO DI SINI - Hapus comment dan ganti URL */
+            /* background-image: url('path/ke/logo-background.png'); */
+            background-image: url('\logo.jpeg-removebg-preview.png');
+            background-size: contain;
+            background-repeat: no-repeat;
+            opacity: 0.8;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .navbar {
+            background: rgba(225, 29, 72, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            position: relative;
+        }
+
+        .nav-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 20px;
+        }
+
+        .logo {
+            width: 60px;
+            height: 60px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            position: relative;
+        }
+
+        /* Logo PMR di dalam bulatan */
+        .logo::before {
+            content: '';
+            position: absolute;
+            width: 35px;
+            height: 35px;
+            /* 🏷️ GANTI LOGO NAVBAR DI SINI - Hapus comment dan ganti URL */
+            /* background-image: url('path/ke/logo-pmr.png'); */
+            background-image: url('logo.jpeg-removebg-preview.png');
+            background-size: contain;
+            background-repeat: no-repeat;
+        }
+
+        .nav-title {
+            color: white;
+            font-size: 1.3em;
+            font-weight: 600;
+            text-align: center;
+            line-height: 1.2;
+        }
+
+        .nav-subtitle {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 0.9em;
+            font-weight: 400;
+            margin-top: 2px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-section {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 40px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            animation: slideIn 0.6s ease-out;
+            position: relative;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-section h1 {
+            color: #dc2626;
+            font-size: 2.5em;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .hero-section h2 {
+            color: #666;
+            font-size: 1.3em;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        .hero-section p {
+            color: #555;
+            font-size: 1.1em;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .voting-info {
+            background: #fef2f2;
+            border-left: 4px solid #dc2626;
+            padding: 20px;
+            margin: 30px 0;
+            border-radius: 8px;
+        }
+
+        .voting-info h3 {
+            color: #dc2626;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+
+        .voting-steps {
+            list-style: none;
+            padding: 0;
+        }
+
+        .voting-steps li {
+            margin-bottom: 10px;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .voting-steps li::before {
+            content: counter(step-counter);
+            counter-increment: step-counter;
+            position: absolute;
+            left: 0;
+            top: 0;
+            background: #dc2626;
+            color: white;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .voting-steps {
+            counter-reset: step-counter;
+        }
+
+        .candidates-section {
+            margin-top: 40px;
+            position: relative;
+        }
+
+        .candidates-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .candidate-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            position: relative;
+        }
+
+        .candidate-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            border-color: #dc2626;
+        }
+
+        .candidate-photo {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            /* 📸 FOTO KANDIDAT - Hapus background gradient dan ganti dengan background-image */
+            background: linear-gradient(45deg, #dc2626, #991b1b);
+            background-size: cover;
+            background-position: center;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+            box-shadow: 0 8px 20px rgba(220, 38, 38, 0.3);
+        }
+
+        /* 📸 FOTO SILVI - Ganti URL di bawah ini */
+        .candidate-card:nth-child(1) .candidate-photo {
+            /* background-image: url('path/ke/foto-silvi.jpg'); */
+            background-image: url('silvi.jpg');
+
+        }
+
+        /* 📸 FOTO ANDRIAN - Ganti URL di bawah ini */
+        .candidate-card:nth-child(2) .candidate-photo {
+            /* background-image: url('path/ke/foto-andrian.jpg'); */
+            background-image: url('adrian.jpg');
+        }
+
+        .candidate-name {
+            font-size: 1.5em;
+            font-weight: 700;
+            color: #dc2626;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .candidate-vision {
+            background: #fef2f2;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            border-left: 4px solid #dc2626;
+        }
+
+        .candidate-vision h4 {
+            color: #dc2626;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .mission-list {
+            list-style: none;
+            padding: 0;
+            margin: 15px 0;
+        }
+
+        .mission-list li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .mission-list li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #dc2626;
+            font-weight: bold;
+        }
+
+        .why-choose {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f9fafb;
+            border-radius: 8px;
+        }
+
+        .why-choose h5 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 1em;
+        }
+
+        .vote-button {
+            background: linear-gradient(45deg, #dc2626, #991b1b);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 25px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(220, 38, 38, 0.3);
+        }
+
+        .vote-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(220, 38, 38, 0.4);
+        }
+
+        .vote-button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 15% auto;
+            padding: 30px;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 500px;
+            text-align: center;
+            animation: modalSlide 0.3s ease-out;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        @keyframes modalSlide {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal h3 {
+            color: #dc2626;
+            margin-bottom: 20px;
+            font-size: 1.4em;
+        }
+
+        .modal p {
+            margin-bottom: 25px;
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .btn-cancel {
+            background: #6b7280;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: all 0.3s ease;
+        }
+
+        .btn-confirm {
+            background: linear-gradient(45deg, #dc2626, #991b1b);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: all 0.3s ease;
+        }
+
+        .btn-cancel:hover, .btn-confirm:hover {
+            transform: translateY(-2px);
+        }
+
+        .results-section {
+            display: none;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            margin-top: 40px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+
+        .results-section h2 {
+            color: #dc2626;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2em;
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            margin-bottom: 15px;
+            background: #f9fafb;
+            border-radius: 12px;
+            border-left: 4px solid #dc2626;
+        }
+
+        .result-percentage {
+            font-weight: 600;
+            color: #dc2626;
+            font-size: 1.2em;
+        }
+
+        .total-votes {
+            text-align: center;
+            margin-top: 30px;
+            color: #666;
+            font-size: 1.1em;
+            padding: 15px;
+            background: #fef2f2;
+            border-radius: 8px;
+        }
+
+        .footer {
+            background: rgba(225, 29, 72, 0.95);
+            color: white;
+            padding: 30px 0;
+            margin-top: 60px;
+            text-align: center;
+            position: relative;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .footer h4 {
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+
+        .footer p {
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 768px) {
+            .candidates-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero-section h1 {
+                font-size: 2em;
+            }
+            
+            .hero-section, .candidate-card {
+                padding: 20px;
+            }
+
+            .modal-content {
+                margin: 30% auto;
+                padding: 20px;
+            }
+
+            .nav-title {
+                font-size: 1.1em;
+            }
+
+            body::before {
+                width: 250px;
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-content">
+            <div class="logo"></div>
+            <div>
+                <div class="nav-title">PAMERATRA</div>
+                <div class="nav-subtitle">Palang Merah Remaja Wira Bakti Nusantara</div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <section class="hero-section">
+            <h1>Pilih Pemimpin Kita</h1>
+            <h2>Pemilihan Suara Anggota PMR</h2>
+            <p>Suara Anda menentukan masa depan organisasi PMR. Pilih dengan bijak. Selamat datang di pemilihan resmi PAMERATRA. Setiap anggota berhak memberikan 1 (satu) suara untuk kandidat favoritnya. Proses ini aman, rahasia, dan transparan. Baca profil kandidat dan visi-misi mereka sebelum memberikan suara.</p>
+            
+            <div class="voting-info">
+                <h3>Cara Memberi Suara:</h3>
+                <ol class="voting-steps">
+                    <li>Klik tombol Pilih pada kandidat yang Anda dukung.</li>
+                    <li>Periksa kembali pilihan Anda pada pop-up konfirmasi.</li>
+                    <li>Konfirmasi untuk menyelesaikan pemilihan.</li>
+                    <li>Setelah konfirmasi, suara Anda tersimpan secara otomatis — tidak dapat diubah.</li>
+                </ol>
+                
+                <h4 style="margin-top: 20px; color: #dc2626;">Syarat & Ketentuan:</h4>
+                <ul style="margin-top: 10px; padding-left: 20px;">
+                    <li>Hanya anggota PMR PAMERATRA yang dapat memilih.</li>
+                    <li>Dilarang memilih lebih dari sekali. Sistem akan memblokir suara duplikat.</li>
+                    <li>Hasil akan diumumkan setelah masa pemilihan selesai.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="candidates-section">
+            <div class="candidates-grid">
+                <!-- Kandidat 1 - Silvi -->
+                <div class="candidate-card">
+                    <div class="candidate-photo"></div>
+                    <div class="candidate-name">Silvi</div>
+                    
+                    <div class="candidate-vision">
+                        <h4>Visi:</h4>
+                        <p>Menjadikan PMR yang peduli, aktif, dan bermanfaat bagi sesama</p>
+                        
+                        <h4 style="margin-top: 15px;">Misi:</h4>
+                        <ul class="mission-list">
+                            <li> Membina anggota agar disiplin dan kompak </li>
+                            <li> Enjalin kerjasama dan solidaritas antar organisasi lain</li>
+                            <li> Mengadakan kegiatan sosial yang berguna bagi lingkungan sekolah</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="why-choose">
+                        <h5>Kenapa memilih Silvi?</h5>
+                        <p>Silvi berkomitmen untuk menghadirkan perubahan nyata melalui kebijakan yang fokus pada pendidikan PMR, kesehatan, kegiatan, dan pemberdayaan anggota PMR. Jika Anda ingin pemimpin yang berpengalaman dan energik, pilih Silvi.</p>
+                    </div>
+                    
+                    <button class="vote-button" onclick="showConfirmation('Silvi')">
+                        Pilih Silvi
+                    </button>
+                </div>
+
+                <!-- Kandidat 2 - Andrian Maolana -->
+                <div class="candidate-card">
+                    <div class="candidate-photo"></div>
+                    <div class="candidate-name">Adrian Maolana</div>
+                    
+                    <div class="candidate-vision">
+                        <h4>Visi:</h4>
+                        <p>Menjadikan PMR yang peduli, aktif, dan bermanfaat bagi sesama</p>
+                        
+                        <h4 style="margin-top: 15px;">Misi:</h4>
+                        <ul class="mission-list">
+                            <li> Membina anggota agar disiplin dan kompak </li>
+                            <li> Enjalin kerjasama dan solidaritas antar organisasi lain</li>
+                            <li> Mengadakan kegiatan sosial yang berguna bagi lingkungan.</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="why-choose">
+                        <h5>Kenapa memilih Adrian Maolana?</h5>
+                        <p>Adrian menargetkan peningkatan program kegiatan PMR, transparansi, dan komunikasi anggota. Jika Anda menginginkan pemimpin yang inovatif, terbuka, dan terencana untuk PMR, pilih Andrian.</p>
+                    </div>
+                    
+                    <button class="vote-button" onclick="showConfirmation('Andrian Maulana')">
+                        Pilih Adrian Maolana
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Hasil Pemilihan -->
+        <section class="results-section" id="results">
+            <h2>📊 Hasil Pemilihan Resmi</h2>
+            <p style="text-align: center; margin-bottom: 30px; color: #666;">
+                Periode pemungutan telah berakhir. Berikut hasil suara resmi PMR PAMERATRA. (Data diambil dari sistem suara elektronik kami.)
+            </p>
+            <div id="resultsContainer"></div>
+            <div class="total-votes" id="totalVotes"></div>
+        </section>
+    </div>
+
+    <!-- Modal Konfirmasi -->
+    <div id="confirmationModal" class="modal">
+        <div class="modal-content">
+            <h3>Konfirmasi Pilihan</h3>
+            <p id="confirmationText">Anda akan memilih [Nama Kandidat]. Apakah Anda yakin ingin melanjutkan?</p>
+            <div class="modal-buttons">
+                <button class="btn-cancel" onclick="closeModal()">Batalkan</button>
+                <button class="btn-confirm" onclick="confirmVote()">Konfirmasi & Kirim Suara</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Sukses -->
+    <div id="successModal" class="modal">
+        <div class="modal-content">
+            <h3>Terima kasih sudah menggunakan hak pilih! ✅</h3>
+            <p>Suara Anda telah tercatat. Suara bersifat rahasia dan tidak dapat diubah. Suara Anda penting untuk masa depan PMR PAMERATRA. Pantau hasil pemungutan suara pada halaman Hasil setelah periode pemilihan berakhir.</p>
+            <button class="btn-confirm" onclick="closeSuccessModal()">Kembali ke Beranda</button>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <h4>Privasi & Keamanan</h4>
+            <p>Semua suara bersifat rahasia. Data pemilih hanya digunakan untuk verifikasi keanggotaan PMR dan tidak akan dibagikan kepada pihak ketiga. Dengan memilih, Anda menyetujui syarat & ketentuan pemilihan ini.</p>
+            <p style="margin-top: 15px; font-size: 0.9em;">© 2024 PAMERATRA - Palang Merah Remaja Wira Bakti Nusantara</p>
+        </div>
+    </footer>
+
+    <script>
+        let votes = {
+            "Silvi": 0,
+            "Andrian Maulana": 0
+        };
+
+        let hasVoted = false;
+        let totalVoteCount = 0;
+        let selectedCandidate = null;
+
+        function showConfirmation(candidateName) {
+            if (hasVoted) {
+                alert('Anda sudah memberikan suara sebelumnya!');
+                return;
+            }
+
+            selectedCandidate = candidateName;
+            document.getElementById('confirmationText').textContent = 
+                Anda akan memilih ${candidateName}. Apakah Anda yakin ingin melanjutkan?;
+            document.getElementById('confirmationModal').style.display = 'block';
+        }
+
+        function closeModal() {
+            document.getElementById('confirmationModal').style.display = 'none';
+            selectedCandidate = null;
+        }
+
+        function confirmVote() {
+            if (!selectedCandidate) return;
+
+            // Tambah vote
+            votes[selectedCandidate]++;
+            totalVoteCount++;
+            hasVoted = true;
+
+            // Disable semua tombol vote
+            const voteButtons = document.querySelectorAll('.vote-button');
+            voteButtons.forEach(button => {
+                button.disabled = true;
+                button.textContent = '✅ Terima Kasih!';
+            });
+
+            // Tutup modal konfirmasi
+            closeModal();
+
+            // Tampilkan modal sukses
+            document.getElementById('successModal').style.display = 'block';
+
+            // Tampilkan hasil (untuk demo)
+            setTimeout(() => {
+                showResults();
+            }, 3000);
+        }
+
+        function closeSuccessModal() {
+            document.getElementById('successModal').style.display = 'none';
+        }
+
+        function showResults() {
+            const resultsSection = document.getElementById('results');
+            const resultsContainer = document.getElementById('resultsContainer');
+            const totalVotesDiv = document.getElementById('totalVotes');
+
+            resultsSection.style.display = 'block';
+            resultsContainer.innerHTML = '';
+
+            Object.keys(votes).forEach(candidate => {
+                const percentage = totalVoteCount > 0 ? Math.round((votes[candidate] / totalVoteCount) * 100) : 0;
+                
+                const resultItem = document.createElement('div');
+                resultItem.className = 'result-item';
+                resultItem.innerHTML = `
+                    <span style="font-weight: 600;">${candidate}</span>
+                    <span class="result-percentage">${votes[candidate]} suara (${percentage}%)</span>
+                `;
+                resultsContainer.appendChild(resultItem);
+            });
+
+            totalVotesDiv.innerHTML = `
+                <strong>Total ${totalVoteCount} suara telah terkumpul</strong><br>
+                <small>Jika ada keberatan, kirimkan melalui formulir pengaduan sebelum batas waktu yang ditentukan.</small>
+            `;
+
+            // Scroll ke hasil
+            resultsSection.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Tutup modal jika klik di luar
+        window.onclick = function(event) {
+            const confirmModal = document.getElementById('confirmationModal');
+            const successModal = document.getElementById('successModal');
+            if (event.target === confirmModal) {
+                closeModal();
+            }
+            if (event.target === successModal) {
+                closeSuccessModal();
+            }
+        }
+
+        // Demo: Auto-tampilkan hasil setelah 10 detik (hapus untuk produksi)
+        // setTimeout(() => {
+        //     votes["Silvi"] = 45;
+        //     votes["Andrian Maulana"] = 38;
+        //     totalVoteCount = 83;
+        //     showResults();
+        // }, 10000);
+    </script>
+</body>
+</html>
